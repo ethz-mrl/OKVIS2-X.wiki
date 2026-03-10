@@ -1,0 +1,1 @@
+Welcome to the OKVIS2-X wiki! In this wiki we will explain the main configuration parameters for OKVIS2-X to ease the documentation process of it. The wiki will have for now two main sections, the `okvis config` which is used for configuring the state-estimator and the `submapping config` which is used for configuring the submap properties used for dense mapping!
