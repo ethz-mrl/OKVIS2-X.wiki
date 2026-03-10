@@ -120,7 +120,7 @@ Indices of the cameras that should be synchronized together. For example, `[0, 1
 
 **Type:** float (seconds)
 
-A time offset applied to image timestamps to compensate for a known delay between image capture and timestamp recording. Set to `0.0` if no correction is needed.
+A time offset applied to image timestamps to compensate for a known delay between image capture and timestamp recording. (i.e., true timestamp = image_timestamp - image_delay) Set to `0.0` if no correction is needed.
 
 ### `online_calibration`
 
