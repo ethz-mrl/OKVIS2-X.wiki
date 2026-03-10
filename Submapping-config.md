@@ -109,7 +109,8 @@ The physical dimensions of the map volume. For example, `[51.2, 51.2, 51.2]` def
 
 **Type:** float (meters)
 
-The spatial resolution of each voxel in the map. Smaller values produce higher resolution maps but increase memory and computation requirements significantly. For example, `0.2` means each voxel represents a 20 cm cube. It is important to note that the ratio between `dim` and `res` should be a power of 2^n. If not, Supereight will increase the dimensions until the ratio is 2^n. The ratio determines how quickly you can integrate depth measurements. A submap with `dim` 51.2 and `res` of 0.2 will be slower than one with `dim` 25.6 and the same `res`. 
+The spatial resolution of each voxel in the map. Smaller values produce higher resolution maps but increase memory and computation requirements significantly. For example, `0.2` means each voxel represents a 20 cm cube. It is important to note that the ratio between `dim` and `res` should be a power of 2^n. If not, Supereight will increase the dimensions until the ratio is 2^n. The ratio determines how quickly you can integrate depth measurements. A submap with `dim` 51.2 and `res` of 0.2 will be slower than one with `dim` 25.6 and the same `res`.
+ 
 ---
 
 # `data`
