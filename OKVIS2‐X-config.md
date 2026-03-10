@@ -235,7 +235,7 @@ Parameters controlling the state estimator and loop closure behaviour.
 | Parameter | Type | Description |
 |---|---|---|
 | `num_keyframes` | int | Number of keyframes maintained in the active estimation window. |
-| `num_loop_closure_frames` | int | Number of frames considered for loop closure candidates. |
+| `num_loop_closure_frames` | int | Number of loop-closure frames in the active estimation window. |
 | `num_imu_frames` | int | Number of non-keyframe frames kept in the sliding window. |
 | `do_loop_closures` | bool | Whether to detect and correct for loop closures. Disable to reduce CPU load. |
 | `do_final_ba` | bool | Whether to run a final bundle adjustment over the full trajectory when the session ends. |
