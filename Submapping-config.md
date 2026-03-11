@@ -98,6 +98,7 @@ The 1-sigma standard deviation of the depth sensor observation noise. This is us
 **Type:** bool
 
 Whether to use the depth uncertainty. If true, the network-predicted depth uncertainty will be used as weighting in occupancy integration and map-to-map/map-to-frame factors. This will reduce noises in the reconstructed mesh.
+
 ---
 
 # `map`
