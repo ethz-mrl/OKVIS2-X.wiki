@@ -11,7 +11,7 @@ Top-level parameters controlling outputs, sensor processing, submap behaviour, a
 
 **Type:** string (file path)
 
-The directory where output files (meshes) will be saved. Make sure this path exists and is writable before running the system.
+The directory where output files (meshes) will be saved. Make sure this path exists and is writable before running the system (overwritten when path given via command line, s. README on how to use the apps).
 
 ### `write_mesh_output`
 
