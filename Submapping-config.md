@@ -93,6 +93,11 @@ The voxel size used when downsampling point clouds for alignment. A larger voxel
 
 The 1-sigma standard deviation of the depth sensor observation noise. This is used to weight sensor measurements during map fusion. Consult your sensor's datasheet or characterise this empirically. When using the depth networks, these already provide the uncertainty used for the integration. 
 
+### `use_uncertainty`
+
+**Type:** bool
+
+Whether to use the depth uncertainty. If true, the network-predicted depth uncertainty will be used as weighting in occupancy integration and map-to-map/map-to-frame factors. This will reduce noises in the reconstructed mesh.
 ---
 
 # `map`
