@@ -1,4 +1,4 @@
-This page documents the parameters found in the `okvis_config` configuration YAML file. This file defines the hardware setup of cameras, LiDAR, and IMU sensors attached to your system, as well as tuning parameters for the SLAM frontend and estimator. These parameters have an important effect on the accuracy of the state-estimator. Incorrect extrinsic calibration between our reference frames can cause the system to diverge, so please pay attention to the frame conventions defined in the paper
+This page documents the parameters found in the `okvis_config` configuration YAML file. This file defines the hardware setup of cameras, LiDAR, GNSS, and IMU sensors attached to your system, as well as tuning parameters for the SLAM frontend and estimator. These parameters have an important effect on the accuracy of the state-estimator. Incorrect extrinsic calibration between our reference frames can cause the system to diverge, so please pay attention to the frame conventions defined in the paper
 
 ---
 
@@ -97,6 +97,30 @@ The angular resolution of the LiDAR in the vertical (elevation) direction. A sma
 **Type:** float (degrees)
 
 The angular resolution of the LiDAR in the horizontal (azimuth) direction. A smaller value means denser horizontal point cloud coverage.
+
+---
+
+# `gps_parameters`
+
+Optional config. If provided, OKVIS2-X will try to fuse GPS.
+
+### `data_type`: cartesian
+
+**Type:** String
+
+Input data type, see README for specification on supported data formats
+
+### `r_SA`
+**Type:** Vector (3x1)
+Lever arm of GPS antenna with respect to IMU
+
+### `yaw_error_threshold`
+**Type:** float
+Threshold on estimated yaw error in initialization [in degree]
+
+### `robust_gps_init`
+**Type:** bool
+Allows some more robust initialization of GPS-VIO extrinsics (more robust outlier filtering, refinement optimization upon initialization)
 
 ---
 
