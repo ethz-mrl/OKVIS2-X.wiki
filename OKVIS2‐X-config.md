@@ -18,6 +18,12 @@ The rigid-body transformation from the **camera frame** into the **sensor frame*
 
 The resolution of the camera image. Must match the actual output resolution of the camera.
 
+### `downsample_event_stream_resolution_to`
+
+**Type:** `[width, height]` in pixels
+
+Optional, event cameras only. Resolution the events are processed at. Keep the calibration at full sensor resolution.
+
 ### `distortion_coefficients`
 
 **Type:** list of floats
@@ -59,6 +65,7 @@ The camera projection model. Typical values:
 Indicates the image type produced by the camera:
 - `gray` — grayscale images
 - `rgb` — color images
+- `event` — event camera (requires `-DBUILD_EVENT_SUPPORT=ON`, see [README-events.md](https://github.com/ethz-mrl/OKVIS2-X/blob/main/README-events.md))
 
 ### `mapping`
 
@@ -145,6 +152,12 @@ Indices of the cameras that should be synchronized together. For example, `[0, 1
 **Type:** float (seconds)
 
 A time offset applied to image timestamps to compensate for a known delay between image capture and timestamp recording. (i.e., true timestamp = image_timestamp - image_delay) Set to `0.0` if no correction is needed.
+
+### `event_slicing_frequency`
+
+**Type:** float (Hz)
+
+Required with event cameras. Rate at which the event stream is cut into slices (one slice ≈ one frame).## 
 
 ### `online_calibration`
 
@@ -249,6 +262,26 @@ Parameters controlling visual feature detection and matching.
 | `use_cnn` | bool | Whether to use a CNN-based to perform semantic segmentation of images and filter our keypoints associated to people or the sky. |
 | `parallelise_detection` | bool | Whether to run feature detection in parallel across threads. |
 | `num_matching_threads` | int | Number of threads used for feature matching. |
+| `ransac_min_inlier_ratio` | float | Optional (default `0.7`). Minimum inlier ratio for RANSAC to succeed. |
+
+### `do_outlier_rejection`
+
+Optional, both default to `true`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ransac` | bool | Reject outlier matches with RANSAC. |
+| `reprojection` | bool | Reject observations by reprojection error and re-optimise. |
+
+### `superevent`
+
+Required with event cameras.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `detection_threshold` | float | SuperEvent detection threshold (typically 0.01–0.05). |
+| `matching_threshold` | float | Maximum descriptor distance for a match (around 0.25). |
+| `max_num_keypoints` | int | Maximum number of keypoints per camera and slice. |
 
 ---
 
